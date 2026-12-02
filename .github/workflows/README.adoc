@@ -18,10 +18,27 @@ either loses real function — keep both.
 
 == Secret scanning is single-sourced
 
-`secret-scanner.yml` calls the standards reusable (gitleaks + a Rust-secrets
-check). An inline TruffleHog job was removed: the reusable deliberately retired
-TruffleHog as redundant with gitleaks, so re-adding it was duplicated work, not
-extra coverage.
+`secret-scanner.yml` calls the reusable scanner of
+`hyperpolymath/proven-cicd-and-workflows` at a pinned commit (gitleaks, a
+Rust-secrets check and a shell-secrets check). An inline TruffleHog job was
+removed earlier as redundant with gitleaks; do not add it again.
+
+== Four workflows are self-contained, not reusable callers
+
+`hypatia-scan.yml`, `rust-ci.yml`, `scorecard.yml` and `mirror.yml` follow the
+workflows of the estate template (`hyperpolymath/rsr-template-repo`). Earlier each one
+called a reusable workflow of the standards repository. Those calls did not
+start: the Actions rule of this repository refuses a reusable workflow of a
+different owner, and each run failed with no job. Each `uses:` in these four
+files is now a step-level action, pinned to a full commit SHA.
+
+`mirror.yml` checks out the full history and prints the commit. It does not
+push to another forge: a forge that mirrors this repository must pull from
+GitHub. No SSH key secret is passed to a workflow.
+
+`governance.yml` is still a caller of the standards repository (owner
+decision, 2026-11-10): the bundle there has 14 jobs, and the template form has
+1. It starts only when the Actions rule permits that repository.
 
 == SAST tools are complementary, not redundant
 

@@ -1,3 +1,4 @@
+K9!
 # SPDX-License-Identifier: MPL-2.0
 # Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 #
@@ -33,11 +34,11 @@
   # Inputs the projection reads (single source of truth).
   inputs = {
     descriptiles = [
-      ".machine_readable/6a2/CLADE.a2ml",
-      ".machine_readable/6a2/ECOSYSTEM.a2ml",
-      ".machine_readable/6a2/AGENTIC.a2ml",
+      ".machine_readable/descriptiles/CLADE.a2ml",
+      ".machine_readable/descriptiles/ECOSYSTEM.a2ml",
+      ".machine_readable/descriptiles/AGENTIC.a2ml",
       "anytype_chora.deed",   # lifecycle + maturity (state-v1-decision option B)
-      ".machine_readable/6a2/anchors/ANCHOR.a2ml",
+      ".machine_readable/descriptiles/anchors/ANCHOR.a2ml",
     ],
     estate_common = "hyperpolymath/manifesto@<pinned-sha>",  # DRAFT-unratified today
     target = "CLAUDE.md",
