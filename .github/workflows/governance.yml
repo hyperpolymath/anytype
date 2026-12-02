@@ -25,9 +25,7 @@ permissions:
 
 jobs:
   governance:
-    name: Estate Governance Policy
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    uses: metadatastician/standards/.github/workflows/governance-reusable.yml@571cc734cd69fb846032ec77a662aa8ee4fc32cd
     permissions:
       contents: read
     env:
