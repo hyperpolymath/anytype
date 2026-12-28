@@ -22,6 +22,9 @@ permissions:
 
 jobs:
   mirror:
+    # Switched off on purpose: this job pushes the code to other hosting sites.
+    # To turn it on, remove the next line.
+    if: false
     uses: metadatastician/standards/.github/workflows/mirror-reusable.yml@a40e94e9e624f7c3737484d6bb34a01c93801783
     # Only the 7 key secrets that the called workflow declares. `secrets:
     # inherit` gives every secret of this repository to the called workflow.
@@ -35,6 +38,7 @@ jobs:
       RADICLE_KEY: ${{ secrets.RADICLE_KEY }}
     permissions:
       contents: read
+      actions: read
     steps:
       - name: Checkout repository with full history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
