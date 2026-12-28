@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   scorecard:
-    uses: metadatastician/standards/.github/workflows/scorecard-reusable.yml@d7c22711e830e1f383846472f6e9b99debdb201e
+    uses: metadatastician/standards/.github/workflows/scorecard-reusable.yml@a40e94e9e624f7c3737484d6bb34a01c93801783
     permissions:
       actions: read
       contents: read

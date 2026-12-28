@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   hypatia:
-    uses: metadatastician/standards/.github/workflows/hypatia-scan-reusable.yml@740c9d7d4ed4d1f319a04c92b28218beb75668d7
+    uses: metadatastician/standards/.github/workflows/hypatia-scan-reusable.yml@a40e94e9e624f7c3737484d6bb34a01c93801783
     # Only the secret that the called workflow declares. `secrets: inherit`
     # gives every secret of this repository to the called workflow.
     secrets:
