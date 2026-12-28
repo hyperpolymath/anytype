@@ -22,23 +22,11 @@ permissions:
 
 jobs:
   mirror:
-    # Switched off on purpose: this job pushes the code to other hosting sites.
-    # To turn it on, remove the next line.
-    if: false
-    uses: metadatastician/standards/.github/workflows/mirror-reusable.yml@a40e94e9e624f7c3737484d6bb34a01c93801783
-    # Only the 7 key secrets that the called workflow declares. `secrets:
-    # inherit` gives every secret of this repository to the called workflow.
-    secrets:
-      GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
-      BITBUCKET_SSH_KEY: ${{ secrets.BITBUCKET_SSH_KEY }}
-      CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
-      SOURCEHUT_SSH_KEY: ${{ secrets.SOURCEHUT_SSH_KEY }}
-      DISROOT_SSH_KEY: ${{ secrets.DISROOT_SSH_KEY }}
-      GITEA_SSH_KEY: ${{ secrets.GITEA_SSH_KEY }}
-      RADICLE_KEY: ${{ secrets.RADICLE_KEY }}
+    name: Forge mirror readiness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
-      actions: read
     steps:
       - name: Checkout repository with full history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

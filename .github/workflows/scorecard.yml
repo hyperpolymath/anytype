@@ -21,7 +21,10 @@ permissions:
 
 jobs:
   scorecard:
-    uses: metadatastician/standards/.github/workflows/scorecard-reusable.yml@a40e94e9e624f7c3737484d6bb34a01c93801783
+    if: github.event_name != 'pull_request'
+    name: OSSF Scorecard analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       actions: read
       contents: read
